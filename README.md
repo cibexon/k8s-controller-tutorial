@@ -1,6 +1,6 @@
 # Golang Kubernetes Controller Tutorial
 
-This project is a step-by-step tutorial for DevOps and SRE engineers to learn about building Golang CLI applications and Kubernetes controllers. Each step is implemented as a feature branch and includes a README section with explanations and command history.
+This project is a step-by-step tutorial for DevOps and SRE engineers to learn about building Golang applications and Kubernetes controllers. Each step is implemented as a feature branch and includes a README section with explanations and command history.
 
 ---
 
@@ -27,11 +27,10 @@ This project uses [envtest](https://book.kubebuilder.io/reference/envtest.html) 
 - Initialized a new CLI application using [cobra-cli](https://github.com/spf13/cobra).
 - Provides a basic command-line interface.
 
-**Command history:**
+**Usage:**
 ```sh
-git checkout -b step1-cobra-cli
-cobra-cli init --pkg-name github.com/yourusername/k8s-controller-tutorial
-# edited main.go, cmd/root.go
+git switch feature/step1-cobra-cli
+go run main.go
 ```
 
 ---
@@ -41,11 +40,10 @@ cobra-cli init --pkg-name github.com/yourusername/k8s-controller-tutorial
 - Integrated [zerolog](https://github.com/rs/zerolog) for structured logging.
 - Supports log levels: info, debug, trace, warn, error.
 
-**Command history:**
+**Usage:**
 ```sh
-git checkout -b step2-zerolog
-go get github.com/rs/zerolog
-# edited cmd/root.go to add zerolog logging
+git switch feature/step2-zerolog-logging
+go run main.go 
 ```
 
 ---
@@ -57,13 +55,8 @@ go get github.com/rs/zerolog
 
 **Usage:**
 ```sh
+git switch feature/step3-pflag-loglevel
 go run main.go --log-level debug
-```
-
-**Command history:**
-```sh
-git checkout -b step3-pflag-loglevel
-# edited cmd/root.go to add log-level flag
 ```
 
 ---
@@ -77,6 +70,7 @@ git checkout -b step3-pflag-loglevel
 
 **Usage:**
 ```sh
+git switch feature/step4-fasthttp-server
 go run main.go server --port 8080 --log-level debug
 ```
 
@@ -84,17 +78,6 @@ go run main.go server --port 8080 --log-level debug
 - Starts a FastHTTP server on the specified port.
 - Responds with "Hello from FastHTTP!" to any request.
 - Respects the log level set by the `--log-level` flag.
-
-**Command history:**
-```sh
-git checkout -b step4-fasthttp-server
-go get github.com/valyala/fasthttp
-# created cmd/server.go, added server command
-# added cmd/server_test.go for basic tests
-go mod tidy
-git add .
-git commit -m "step4: add fasthttp server command with port flag"
-```
 
 ---
 
@@ -107,22 +90,13 @@ git commit -m "step4: add fasthttp server command with port flag"
 
 **Usage:**
 ```sh
-go run main.go list --kubeconfig ~/.kube/config
+git switch feature/step6-list-deployments 
+go run main.go --log-level debug --kubeconfig ~/.kube/config list
 ```
 
 **What it does:**
 - Connects to the Kubernetes cluster using the provided kubeconfig file.
 - Lists all deployments in the `default` namespace and prints their names.
-
-**Command history:**
-```sh
-go get k8s.io/client-go@v0.29.0
-# created cmd/list.go, added list command
-# edited go.mod, go.sum
-# run go mod tidy
-git add .
-git commit -m "step6: add list command for Kubernetes deployments using client-go"
-```
 
 ---
 
@@ -135,6 +109,11 @@ git commit -m "step6: add list command for Kubernetes deployments using client-g
   - One of these must be set; there is no default to `~/.kube/config`.
 - Logs add, update, and delete events for Deployments using zerolog.
 
+**Usage:**
+```bash
+git switch feature/step7-informer
+go run main.go --log-level trace --kubeconfig ~/.kube/config server
+```
 **What it does:**
 - Connects to the Kubernetes cluster using the provided kubeconfig file or in-cluster config.
 - Watches for Deployment events (add, update, delete) in the `default` namespace and logs them.
@@ -149,6 +128,10 @@ git commit -m "step6: add list command for Kubernetes deployments using client-g
 
 **Usage:**
 ```sh
+git switch feature/step8-api-handler
+
+go run main.go --log-level trace --kubeconfig ~/.kube/config server
+
 curl http://localhost:8080/deployments
 # Output: ["deployment1","deployment2",...]
 ```
@@ -189,6 +172,8 @@ This feature improves observability and debugging for all API endpoints.
 
 **Usage:**
 ```sh
+git switch feature/step9-controller-runtime
+
 go run main.go --log-level trace --kubeconfig  ~/.kube/config server
 ```
 
@@ -210,6 +195,8 @@ go run main.go --log-level trace --kubeconfig  ~/.kube/config server
 
 **Usage:**
 ```sh
+git switch feature/step10-leader-election 
+
 go run main.go server --enable-leader-election=false --metrics-port=9090
 ```
 ---
@@ -240,10 +227,11 @@ if err := ctrl.SetupFrontendPageController(mgr); err != nil {
 - Updates the Deployment and ConfigMap if the FrontendPage spec changes.
 - Handles creation, update, and cleanup logic for Deployments and ConfigMaps owned by FrontendPage resources.
 
-**Command history:**
+**Usage:**
 ```sh
-# Add Go types and group version info for FrontendPage
-# (edit pkg/apis/frontend/v1alpha1/frontendpage_types.go and groupversion_info.go)
+git switch feature/step11-frontendpage-crd 
+# Add Go types and group version info for FrontendPage (done already)
+# (edit pkg/apis/frontend/v1alpha1/frontendpage_types.go and groupversion_info.go) (done already)
 
 # Run controller-gen to generate CRD and deepcopy code
 controller-gen crd:crdVersions=v1 paths=./pkg/apis/... output:crd:dir=./config/crd object paths=./pkg/apis/...
@@ -253,7 +241,7 @@ controller-gen crd:crdVersions=v1 paths=./pkg/apis/... output:crd:dir=./config/c
 # registered the controller in cmd/server.go
 
 # Run the server to start the controller
-make run
+go run main.go --log-level trace --kubeconfig  ~/.kube/config server
 ```
 
 ---
@@ -267,6 +255,9 @@ make run
 
 **Usage:**
 ```sh
+git switch feature/step12-platform-api 
+go run main.go --log-level trace --kubeconfig  ~/.kube/config server
+
 curl -X POST http://localhost:8080/api/frontendpages -H 'Content-Type: application/json' -d '{"metadata":{"name":"my-page"},"spec":{"contents":"<h1>Hello</h1>","image":"nginx:latest","replicas":2}}'
 curl http://localhost:8080/api/frontendpages
 curl http://localhost:8080/api/frontendpages/my-page
@@ -279,13 +270,6 @@ curl -X DELETE http://localhost:8080/api/frontendpages/my-page
 - Exposes CRUD API for FrontendPage resources, backed by Kubernetes CRDs and controller logic.
 - Provides OpenAPI/Swagger docs and UI for easy testing and documentation.
 
-**Command history:**
-```sh
-# Add CRUD API handlers and FastHTTP router integration
-# Add Swagger docs and serve Swagger UI
-# Update README with API usage examples
-# Commit: "step12: add platform API CRUD endpoints and Swagger docs"
-```
 ---
 
 ## Step 13: MCP Integration
@@ -297,7 +281,9 @@ curl -X DELETE http://localhost:8080/api/frontendpages/my-page
 
 **Usage:**
 ```sh
-go run main.go server --enable-mcp --mcp-port 9090
+git switch feature/step13-mcp-integration 
+
+go run main.go server --log-level trace --enable-mcp --mcp-port 9090
 # MCP server will be available on http://localhost:9090
 ```
 - Use an MCP client or compatible tool to connect and invoke registered tools.
@@ -305,14 +291,6 @@ go run main.go server --enable-mcp --mcp-port 9090
 **What it does:**
 - Enables external systems to interact with the controller via the MCP protocol (list/create FrontendPages, etc.).
 - SSE mode provides real-time updates for tool execution.
-
-**Command history:**
-```sh
-# Add MCP server integration and flags
-# Register MCP tools for FrontendPage
-# Start MCP server in SSE mode if enabled
-# Commit: "step13: add MCP integration and SSE server mode"
-```
 
 ---
 
@@ -325,6 +303,8 @@ go run main.go server --enable-mcp --mcp-port 9090
 
 **Usage:**
 ```sh
+git switch feature/step14-jwt-auth
+go run main.go --log-level trace --kubeconfig  ~/.kube/config server
 # Obtain a JWT token (for dev/testing)
 curl -X POST http://localhost:8080/api/token
 # Response: {"token":"<JWT>"}
@@ -337,13 +317,6 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:8080/api/frontendpages
 **What it does:**
 - Secures the platform API with JWT authentication.
 - Provides a simple way to test authentication locally.
-
-**Command history:**
-```sh
-# Add JWT middleware and protect /api/frontendpages endpoints
-# Add /api/token endpoint for local testing
-# Commit: "step14: add JWT authentication middleware and token endpoint"
-```
 
 ---
 
