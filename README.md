@@ -311,6 +311,8 @@ go run main.go server --log-level trace --enable-mcp --mcp-port 9090
 ```sh
 git switch feature/step14-jwt-auth
 go run main.go --log-level trace --kubeconfig  ~/.kube/config server
+git switch feature/step14-jwt-auth
+go run main.go --log-level trace --kubeconfig  ~/.kube/config server
 # Obtain a JWT token (for dev/testing)
 curl -X POST http://localhost:8080/api/token
 # Response: {"token":"<JWT>"}
