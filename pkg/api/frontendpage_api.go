@@ -9,6 +9,7 @@ import (
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
 	frontendv1alpha1 "github.com/yourusername/k8s-controller-tutorial/pkg/apis/frontend/v1alpha1"
+	"github.com/yourusername/k8s-controller-tutorial/pkg/telemetry"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 )
 
@@ -42,6 +43,8 @@ type FrontendPageListDoc struct {
 // @Success 200 {object} FrontendPageListDoc
 // @Router /api/frontendpages [get]
 func (api *FrontendPageAPI) ListFrontendPages(ctx *fasthttp.RequestCtx) {
+	_, span := telemetry.Tracer().Start(ctx, "ListFrontendPages")
+	defer span.End()
 	list := &frontendv1alpha1.FrontendPageList{}
 	err := api.K8sClient.List(context.Background(), list, client.InNamespace(api.Namespace))
 	if err != nil {
@@ -63,6 +66,8 @@ func (api *FrontendPageAPI) ListFrontendPages(ctx *fasthttp.RequestCtx) {
 // @Failure 404 {object} map[string]string
 // @Router /api/frontendpages/{name} [get]
 func (api *FrontendPageAPI) GetFrontendPage(ctx *fasthttp.RequestCtx) {
+	_, span := telemetry.Tracer().Start(ctx, "GetFrontendPage")
+	defer span.End()
 	name := ctx.UserValue("name").(string)
 	obj := &frontendv1alpha1.FrontendPage{}
 	err := api.K8sClient.Get(context.Background(), client.ObjectKey{Namespace: api.Namespace, Name: name}, obj)
@@ -86,6 +91,8 @@ func (api *FrontendPageAPI) GetFrontendPage(ctx *fasthttp.RequestCtx) {
 // @Failure 400 {object} map[string]string
 // @Router /api/frontendpages [post]
 func (api *FrontendPageAPI) CreateFrontendPage(ctx *fasthttp.RequestCtx) {
+	_, span := telemetry.Tracer().Start(ctx, "CreateFrontendPage")
+	defer span.End()
 	obj := &frontendv1alpha1.FrontendPage{}
 	if err := json.Unmarshal(ctx.PostBody(), obj); err != nil {
 		ctx.SetStatusCode(fasthttp.StatusBadRequest)
@@ -114,6 +121,8 @@ func (api *FrontendPageAPI) CreateFrontendPage(ctx *fasthttp.RequestCtx) {
 // @Failure 400 {object} map[string]string
 // @Router /api/frontendpages/{name} [put]
 func (api *FrontendPageAPI) UpdateFrontendPage(ctx *fasthttp.RequestCtx) {
+	_, span := telemetry.Tracer().Start(ctx, "UpdateFrontendPage")
+	defer span.End()
 	name := ctx.UserValue("name").(string)
 	obj := &frontendv1alpha1.FrontendPage{}
 	if err := json.Unmarshal(ctx.PostBody(), obj); err != nil {
@@ -141,6 +150,8 @@ func (api *FrontendPageAPI) UpdateFrontendPage(ctx *fasthttp.RequestCtx) {
 // @Failure 404 {object} map[string]string
 // @Router /api/frontendpages/{name} [delete]
 func (api *FrontendPageAPI) DeleteFrontendPage(ctx *fasthttp.RequestCtx) {
+	_, span := telemetry.Tracer().Start(ctx, "DeleteFrontendPage")
+	defer span.End()
 	name := ctx.UserValue("name").(string)
 	obj := &frontendv1alpha1.FrontendPage{
 		ObjectMeta: metav1.ObjectMeta{

@@ -313,4 +313,33 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:8080/api/frontendpages
 
 ---
 
+## Step 15: OpenTelemetry Instrumentation
+
+- Added basic OpenTelemetry tracing to the API server.
+- Tracing is initialized at startup with a stdout exporter (for local/dev).
+- All `/api/frontendpages` handlers create a span for each request, enabling distributed tracing and observability.
+- Tracing code is organized in the new `telemetry` package.
+
+**Usage:**
+- Run the server as usual. Trace data will be printed to stdout for each API call.
+- Example output:
+  ```
+  SpanData{SpanContext: ... Name: ListFrontendPages ...}
+  ```
+- Integrate with Jaeger, OTLP, or other exporters for production as needed.
+
+**What it does:**
+- Provides distributed tracing for API requests, making it easier to debug and monitor the system.
+- Lays the foundation for advanced observability and performance analysis.
+
+**Command history:**
+```sh
+# Add OpenTelemetry dependencies and telemetry package
+# Initialize tracing at server startup
+# Instrument all /api/frontendpages handlers with spans
+# Commit: "step15: add basic OpenTelemetry code instrumentation"
+```
+
+---
+
 Continue to the next steps for more advanced Kubernetes and controller features! 

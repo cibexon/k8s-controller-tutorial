@@ -13,6 +13,7 @@ import (
 	"github.com/yourusername/k8s-controller-tutorial/pkg/api"
 	"github.com/yourusername/k8s-controller-tutorial/pkg/ctrl"
 	"github.com/yourusername/k8s-controller-tutorial/pkg/informer"
+	"github.com/yourusername/k8s-controller-tutorial/pkg/telemetry"
 	"k8s.io/client-go/kubernetes"
 	"k8s.io/client-go/rest"
 	"k8s.io/client-go/tools/clientcmd"
@@ -39,6 +40,8 @@ var serverCmd = &cobra.Command{
 	Use:   "server",
 	Short: "Start a FastHTTP server and deployment informer",
 	Run: func(cmd *cobra.Command, args []string) {
+		shutdown := telemetry.InitTracer()
+		defer shutdown(cmd.Context())
 		level := parseLogLevel(logLevel)
 		configureLogger(level)
 		clientset, err := getServerKubeClient(serverKubeconfig, serverInCluster)
