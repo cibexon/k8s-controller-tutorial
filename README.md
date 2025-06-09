@@ -81,6 +81,12 @@ go run main.go server --port 8080 --log-level debug
 
 ---
 
+## Step 5: (Reserved for future use)
+
+This step is intentionally left blank for future expansion or tutorial continuity.
+
+---
+
 ## Step 6: List Kubernetes Deployments with client-go
 
 - Added a new `list` command using [k8s.io/client-go](https://github.com/kubernetes/client-go).
