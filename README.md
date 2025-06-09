@@ -3,6 +3,8 @@
 This project is a step-by-step tutorial for DevOps and SRE engineers to learn about building Golang applications and Kubernetes controllers. Each step is implemented as a feature branch and includes a README section with explanations and command history.
 
 ---
+![asciicast](docs/img/ctrllogo.png)
+
 
 ## Running Tests
 
