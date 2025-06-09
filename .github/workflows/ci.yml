@@ -3,8 +3,24 @@ name: CI
 on:
   push:
     branches: [ "main", "feature/**" ]
+    paths:
+      - '**.go'
+      - '**.mod'
+      - '**.sum'
+      - 'charts/**'
+      - 'cmd/**'
+      - 'pkg/**'
+      - '.github/workflows/ci.yml'
   pull_request:
     branches: [ "main", "feature/**" ]
+    paths:
+      - '**.go'
+      - '**.mod'
+      - '**.sum'
+      - 'charts/**'
+      - 'cmd/**'
+      - 'pkg/**'
+      - '.github/workflows/ci.yml'
 
 jobs:
   build:
