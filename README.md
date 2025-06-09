@@ -81,9 +81,16 @@ go run main.go server --port 8080 --log-level debug
 
 ---
 
-## Step 5: (Reserved for future use)
+## Step 5: Makefile, Dockerfile and GitHub workflow
 
-This step is intentionally left blank for future expansion or tutorial continuity.
+This step introduces the Makefile for build automation, a distroless Dockerfile for secure containerization, a GitHub workflow for CI/CD, and initial test coverage to ensure code quality and deployment readiness.
+
+**Usage:**
+```sh
+git switch feature/step5-makefile-docker-ci
+make test
+make build
+```
 
 ---
 
