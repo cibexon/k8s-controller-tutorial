@@ -362,6 +362,6 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:8080/api/frontendpages
 # Commit: "step15: add basic OpenTelemetry code instrumentation"
 ```
 
----
+## License
 
-Continue to the next steps for more advanced Kubernetes and controller features! 
+MIT License. See [LICENSE](LICENSE) for details. 
