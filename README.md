@@ -6,24 +6,6 @@ This project is a step-by-step tutorial for DevOps and SRE engineers to learn ab
 ![asciicast](docs/img/ctrllogo.png)
 
 
-## Running Tests
-
-This project uses [envtest](https://book.kubebuilder.io/reference/envtest.html) and [gotestsum](https://github.com/gotestyourself/gotestsum) for robust, CI-friendly testing.
-
-- To run all tests:
-  ```sh
-  make test
-  ```
-  This will automatically download the required Kubernetes API server binaries, set up envtest, and run all tests with gotestsum. A JUnit XML report will be generated as `report.xml`.
-
-- To run tests with coverage:
-  ```sh
-  make test-coverage
-  ```
-  This will generate a coverage report as `coverage.out`.
-
----
-
 ## Step 1: Golang CLI Application using Cobra
 
 - Initialized a new CLI application using [cobra-cli](https://github.com/spf13/cobra).
@@ -363,6 +345,24 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:8080/api/frontendpages
 # Instrument all /api/frontendpages handlers with spans
 # Commit: "step15: add basic OpenTelemetry code instrumentation"
 ```
+
+## Running Tests
+
+This project uses [envtest](https://book.kubebuilder.io/reference/envtest.html) and [gotestsum](https://github.com/gotestyourself/gotestsum) for robust, CI-friendly testing.
+
+- To run all tests:
+  ```sh
+  make test
+  ```
+  This will automatically download the required Kubernetes API server binaries, set up envtest, and run all tests with gotestsum. A JUnit XML report will be generated as `report.xml`.
+
+- To run tests with coverage:
+  ```sh
+  make test-coverage
+  ```
+  This will generate a coverage report as `coverage.out`.
+
+---
 
 ## License
 
