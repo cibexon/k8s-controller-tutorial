@@ -56,6 +56,9 @@ git switch feature/step1-cobra-cli
 go run main.go
 ```
 
+**Features:**
+- Basic CLI structure for future extension.
+
 ---
 
 ## Step 2: Zerolog for Log Levels
@@ -69,6 +72,9 @@ git switch feature/step2-zerolog-logging
 go run main.go 
 ```
 
+**Features:**
+- Structured logging with multiple log levels.
+
 ---
 
 ## Step 3: pflag for Log Level Flags
@@ -81,6 +87,9 @@ go run main.go
 git switch feature/step3-pflag-loglevel
 go run main.go --log-level debug
 ```
+
+**Features:**
+- Configurable log level via CLI flag.
 
 ---
 
@@ -97,10 +106,10 @@ git switch feature/step4-fasthttp-server
 go run main.go server --port 8080 --log-level debug
 ```
 
-**What it does:**
-- Starts a FastHTTP server on the specified port.
-- Responds with "Hello from FastHTTP!" to any request.
-- Respects the log level set by the `--log-level` flag.
+**Features:**
+- FastHTTP server runs on a configurable port.
+- Responds to all requests with "Hello from FastHTTP!".
+- Supports configurable log verbosity via the `--log-level` flag.
 
 ---
 
@@ -114,6 +123,11 @@ git switch feature/step5-makefile-docker-ci
 make test
 make build
 ```
+
+**Features:**
+- Automated build and test workflow.
+- Secure containerization with distroless Dockerfile.
+- CI/CD integration with GitHub Actions.
 
 ---
 
@@ -130,9 +144,9 @@ git switch feature/step6-list-deployments
 go run main.go --log-level debug --kubeconfig ~/.kube/config list
 ```
 
-**What it does:**
-- Connects to the Kubernetes cluster using the provided kubeconfig file.
-- Lists all deployments in the `default` namespace and prints their names.
+**Features:**
+- Connects to a Kubernetes cluster using kubeconfig.
+- Lists all deployments in the `default` namespace.
 
 ---
 
@@ -150,9 +164,10 @@ go run main.go --log-level debug --kubeconfig ~/.kube/config list
 git switch feature/step7-informer
 go run main.go --log-level trace --kubeconfig ~/.kube/config server
 ```
-**What it does:**
-- Connects to the Kubernetes cluster using the provided kubeconfig file or in-cluster config.
-- Watches for Deployment events (add, update, delete) in the `default` namespace and logs them.
+
+**Features:**
+- Watches for Deployment events (add, update, delete) in the `default` namespace.
+- Logs all relevant events for observability.
 
 ---
 
@@ -172,9 +187,9 @@ curl http://localhost:8080/deployments
 # Output: ["deployment1","deployment2",...]
 ```
 
-**What it does:**
-- Serves a JSON array of deployment names currently in the informer cache.
-- Does not query the Kubernetes API directly for each request (fast, efficient).
+**Features:**
+- Serves a JSON array of deployment names from the informer cache.
+- Fast and efficient; does not query the Kubernetes API for each request.
 
 ---
 
@@ -202,16 +217,16 @@ This feature improves observability and debugging for all API endpoints.
 - Added a deployment controller that logs each reconcile event for Deployments in the default namespace.
 - The controller is started alongside the FastHTTP server.
 
-**What it does:**
-- Uses controller-runtime's manager to run a controller for Deployments.
-- Logs every reconcile event (creation, update, deletion) for Deployments.
-
 **Usage:**
 ```sh
 git switch feature/step9-controller-runtime
 
 go run main.go --log-level trace --kubeconfig  ~/.kube/config server
 ```
+
+**Features:**
+- Runs a controller for Deployments using controller-runtime's manager.
+- Logs every reconcile event (creation, update, deletion) for Deployments.
 
 ---
 
@@ -225,7 +240,7 @@ go run main.go --log-level trace --kubeconfig  ~/.kube/config server
 - `--enable-leader-election` (default: true) — Enable/disable leader election for the controller manager.
 - `--metrics-port` (default: 8081) — Port for controller manager metrics endpoint.
 
-**What it does:**
+**Features:**
 - Ensures only one instance of the controller manager is active at a time (HA support).
 - Exposes controller metrics on the specified port.
 
@@ -256,7 +271,7 @@ if err := ctrl.SetupFrontendPageController(mgr); err != nil {
 }
 ```
 
-**What it does:**
+**Features:**
 - Defines the FrontendPage CRD structure and registers it with the Kubernetes API machinery.
 - Generates the CRD YAML and deepcopy methods required for Kubernetes controllers.
 - Reconciles FrontendPage resources to ensure a matching Deployment and ConfigMap exist in the cluster.
@@ -302,7 +317,7 @@ curl -X DELETE http://localhost:8080/api/frontendpages/my-page
 ```
 - Visit `http://localhost:8080/swagger/index.html` for interactive API docs.
 
-**What it does:**
+**Features:**
 - Exposes CRUD API for FrontendPage resources, backed by Kubernetes CRDs and controller logic.
 - Provides OpenAPI/Swagger docs and UI for easy testing and documentation.
 
@@ -324,7 +339,7 @@ go run main.go server --log-level trace --enable-mcp --mcp-port 9090
 ```
 - Use an MCP client or compatible tool to connect and invoke registered tools.
 
-**What it does:**
+**Features:**
 - Enables external systems to interact with the controller via the MCP protocol (list/create FrontendPages, etc.).
 - SSE mode provides real-time updates for tool execution.
 
@@ -352,7 +367,7 @@ TOKEN=$(curl -s -X POST http://localhost:8080/api/token | jq -r .token)
 curl -H "Authorization: Bearer $TOKEN" http://localhost:8080/api/frontendpages
 ```
 
-**What it does:**
+**Features:**
 - Secures the platform API with JWT authentication.
 - Provides a simple way to test authentication locally.
 
@@ -373,7 +388,7 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:8080/api/frontendpages
   ```
 - Integrate with Jaeger, OTLP, or other exporters for production as needed.
 
-**What it does:**
+**Features:**
 - Provides distributed tracing for API requests, making it easier to debug and monitor the system.
 - Lays the foundation for advanced observability and performance analysis.
 
