@@ -25,6 +25,25 @@ This tutorial guides you through building a production-grade Golang Kubernetes c
 ---
 ![logo](docs/img/ctrllogo.png)
 
+## Dev Environment (GitHub Codespaces)
+### Recommended way: 
+ - 1. develop and test your code with envtest k8s control plane first
+ - 2. test controller with local kind cluster 
+ - 3. deploy controller as helm chart in production cluster
+```sh
+#### Install brew
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+### Install kind
+brew install kind
+### Install K9S for cluster management
+curl -sS https://webi.sh/k9s | sh
+### Create kind cluster
+kind create cluster
+### Add some usefull aliases
+alias kk="EDITOR='code --wait' k9s"
+alias k=kubectl
+```
 
 ## Step 1: Golang CLI Application using Cobra
 
