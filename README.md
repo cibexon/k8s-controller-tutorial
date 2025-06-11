@@ -391,8 +391,6 @@ curl -H "Authorization: Bearer $TOKEN" http://localhost:8080/api/frontendpages
 **Features:**
 - Provides distributed tracing for API requests, making it easier to debug and monitor the system.
 - Lays the foundation for advanced observability and performance analysis.
-
-**Features:**
 - Add OpenTelemetry dependencies and telemetry package
 - Initialize tracing at server startup
 - Instrument all /api/frontendpages handlers with spans
