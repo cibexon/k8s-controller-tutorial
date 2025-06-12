@@ -17,6 +17,7 @@ import (
 	"k8s.io/client-go/kubernetes"
 
 	frontendv1alpha1 "github.com/yourusername/k8s-controller-tutorial/pkg/apis/frontend/v1alpha1"
+	"github.com/yourusername/k8s-controller-tutorial/pkg/telemetry"
 	clientgoscheme "k8s.io/client-go/kubernetes/scheme"
 	"k8s.io/client-go/rest"
 	"k8s.io/client-go/tools/clientcmd"
