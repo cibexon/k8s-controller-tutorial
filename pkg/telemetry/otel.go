@@ -15,7 +15,12 @@ import (
 var tracerName = "k8s-controller-tutorial/api"
 
 // InitTracer sets up OpenTelemetry with a stdout exporter for local development.
-func InitTracer() func(context.Context) error {
+// Only enables tracing if logLevel is "trace".
+func InitTracer(logLevel string) func(context.Context) error {
+	if logLevel != "trace" {
+		otel.SetTracerProvider(sdktrace.NewTracerProvider())
+		return func(ctx context.Context) error { return nil }
+	}
 	exporter, err := stdouttrace.New(stdouttrace.WithPrettyPrint())
 	if err != nil {
 		log.Fatalf("failed to initialize stdouttrace exporter: %v", err)
