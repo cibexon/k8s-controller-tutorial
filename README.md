@@ -43,6 +43,8 @@ kind create cluster
 ### Add some usefull aliases
 alias kk="EDITOR='code --wait' k9s"
 alias k=kubectl
+## Run complete controller setup
+ go run main.go --log-level trace --kubeconfig  ~/.kube/config server --enable-leader-election=1 --enable-mcp --jwt-secret "your-strong-secret" 
 ```
 
 ## Step 1: Golang CLI Application using Cobra
