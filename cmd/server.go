@@ -49,7 +49,7 @@ var serverCmd = &cobra.Command{
 	Use:   "server",
 	Short: "Start a FastHTTP server and deployment informer",
 	Run: func(cmd *cobra.Command, args []string) {
-		shutdown := telemetry.InitTracer()
+		shutdown := telemetry.InitTracer(logLevel)
 		defer shutdown(cmd.Context())
 		level := parseLogLevel(logLevel)
 		configureLogger(level)
