@@ -64,6 +64,8 @@ func (api *FrontendPageAPI) ListFrontendPagesRaw(ctx context.Context) ([]Fronten
 // @Success 200 {object} FrontendPageListDoc
 // @Router /api/frontendpages [get]
 func (api *FrontendPageAPI) ListFrontendPages(ctx *fasthttp.RequestCtx) {
+	_, span := telemetry.Tracer().Start(context.Background(), "ListFrontendPages")
+	defer span.End()
 	docs, err := api.ListFrontendPagesRaw(context.Background())
 	if err != nil {
 		ctx.SetStatusCode(fasthttp.StatusInternalServerError)
@@ -84,6 +86,8 @@ func (api *FrontendPageAPI) ListFrontendPages(ctx *fasthttp.RequestCtx) {
 // @Failure 404 {object} map[string]string
 // @Router /api/frontendpages/{name} [get]
 func (api *FrontendPageAPI) GetFrontendPage(ctx *fasthttp.RequestCtx) {
+	_, span := telemetry.Tracer().Start(context.Background(), "GetFrontendPage")
+	defer span.End()
 	nameVal := ctx.UserValue("name")
 	if nameVal == nil {
 		ctx.SetStatusCode(fasthttp.StatusBadRequest)
@@ -113,7 +117,7 @@ func (api *FrontendPageAPI) GetFrontendPage(ctx *fasthttp.RequestCtx) {
 // @Failure 400 {object} map[string]string
 // @Router /api/frontendpages [post]
 func (api *FrontendPageAPI) CreateFrontendPage(ctx *fasthttp.RequestCtx) {
-	_, span := telemetry.Tracer().Start(ctx, "CreateFrontendPage")
+	_, span := telemetry.Tracer().Start(context.Background(), "CreateFrontendPage")
 	defer span.End()
 	obj := &frontendv1alpha1.FrontendPage{}
 	if err := json.Unmarshal(ctx.PostBody(), obj); err != nil {
@@ -145,6 +149,8 @@ func (api *FrontendPageAPI) CreateFrontendPage(ctx *fasthttp.RequestCtx) {
 // @Failure 400 {object} map[string]string
 // @Router /api/frontendpages/{name} [put]
 func (api *FrontendPageAPI) UpdateFrontendPage(ctx *fasthttp.RequestCtx) {
+	_, span := telemetry.Tracer().Start(context.Background(), "UpdateFrontendPage")
+	defer span.End()
 	nameVal := ctx.UserValue("name")
 	if nameVal == nil {
 		ctx.SetStatusCode(fasthttp.StatusBadRequest)
@@ -191,6 +197,8 @@ func (api *FrontendPageAPI) UpdateFrontendPage(ctx *fasthttp.RequestCtx) {
 // @Failure 404 {object} map[string]string
 // @Router /api/frontendpages/{name} [delete]
 func (api *FrontendPageAPI) DeleteFrontendPage(ctx *fasthttp.RequestCtx) {
+	_, span := telemetry.Tracer().Start(context.Background(), "DeleteFrontendPage")
+	defer span.End()
 	nameVal := ctx.UserValue("name")
 	if nameVal == nil {
 		ctx.SetStatusCode(fasthttp.StatusBadRequest)

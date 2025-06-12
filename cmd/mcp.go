@@ -8,6 +8,7 @@ import (
 	"github.com/mark3labs/mcp-go/mcp"
 	"github.com/mark3labs/mcp-go/server"
 	"github.com/yourusername/k8s-controller-tutorial/pkg/api"
+	"github.com/yourusername/k8s-controller-tutorial/pkg/telemetry"
 )
 
 // NewMCPServer creates and configures a new MCP server for FrontendPage tools
@@ -42,6 +43,8 @@ func NewMCPServer(serverName, version string) *server.MCPServer {
 }
 
 func listFrontendPagesHandler(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+	_, span := telemetry.Tracer().Start(ctx, "listFrontendPagesHandler")
+	defer span.End()
 	if api.FrontendAPI == nil {
 		return mcp.NewToolResultText("FrontendAPI is not initialized"), nil
 	}
@@ -57,6 +60,8 @@ func listFrontendPagesHandler(ctx context.Context, req mcp.CallToolRequest) (*mc
 }
 
 func createFrontendPageHandler(ctx context.Context, req mcp.CallToolRequest) (*mcp.CallToolResult, error) {
+	_, span := telemetry.Tracer().Start(ctx, "createFrontendPageHandler")
+	defer span.End()
 	// TODO: Integrate with your API logic to create a FrontendPage
 	return mcp.NewToolResultText("Created FrontendPage (stub)"), nil
 }
