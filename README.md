@@ -352,6 +352,15 @@ go run main.go server --log-level trace --enable-mcp --mcp-port 9090
 - Added a `/api/token` endpoint for local testing, which issues a JWT for a test user (valid for 1 hour).
 - Uses a hardcoded secret for development (update for production use).
 
+## Running with JWT Secret
+
+To start the server with a custom JWT secret, use the `--jwt-secret` flag:
+
+```sh
+go run main.go --log-level trace --kubeconfig  ~/.kube/config server --enable-leader-election=0 --jwt-secret "your-strong-secret"
+```
+This secret will be used for signing and validating JWT tokens. Make sure to use a strong, unique value in production environments.
+
 **Usage:**
 ```sh
 git switch feature/step14-jwt-auth
